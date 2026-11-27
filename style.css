@@ -1,0 +1,260 @@
+/* Colors pulled from Clover's icon and banner art */
+:root {
+  --forest: #0e2b2c;   /* page background */
+  --teal: #4aa89d;     /* the original carrd teal */
+  --petal: #f8e3e2;    /* hair pink, main text */
+  --lilac: #cbc2dc;    /* sweater */
+  --cocoa: #452522;    /* fur, the soil */
+  --sunbeam: #eee79b;  /* light through the leaves */
+
+  --display: "Shantell Sans", "Comic Sans MS", cursive;
+  --body: "Figtree", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--forest);
+  color: var(--petal);
+  font: 400 1.0625rem/1.6 var(--body);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+h2 { font-size: 2rem; font-weight: 800; color: var(--sunbeam); margin-bottom: .5rem; }
+h3 { font-size: 1.25rem; margin: 1.75rem 0 .75rem; }
+p { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--sunbeam); }
+a:focus-visible { outline: 3px solid var(--sunbeam); outline-offset: 3px; }
+
+.wrap { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
+
+/* ---------- Banner ---------- */
+.canopy { position: relative; }
+.canopy::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 -1px;
+  background: linear-gradient(transparent, var(--forest));
+}
+.banner {
+  width: 100%;
+  height: clamp(190px, 28.6vw, 400px);
+  object-fit: cover;
+  object-position: left 35%;
+}
+
+/* ---------- Name ---------- */
+.intro {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-top: -3rem;
+}
+.icon {
+  width: 220px;
+  flex: none;
+  border: 6px solid var(--petal);
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+  rotate: -3deg;
+}
+h1 {
+  font-size: clamp(3.25rem, 11vw, 6.5rem);
+  font-weight: 800;
+  font-variation-settings: "BNCE" 30;
+  text-shadow: .06em .06em 0 var(--teal);
+}
+.tagline { font-size: 1.25rem; font-weight: 600; margin: .5rem 0 .9rem; }
+.pronouns {
+  display: inline-block;
+  padding: .45rem 1.1rem;
+  border-radius: 999px;
+  background: var(--lilac);
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: none;
+}
+.pronouns:hover { background: var(--sunbeam); color: var(--forest); }
+
+/* ---------- Welcome + DNI ---------- */
+.welcome {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3.5rem;
+  font-size: 1.2rem;
+}
+.welcome strong { font: 800 1.5rem var(--display); color: var(--sunbeam); margin-right: .25rem; }
+.dni { border-left: 2px dashed var(--teal); padding-left: 2rem; }
+
+/* ---------- Kins, hanging from the web ---------- */
+.kins { margin: 5rem auto 0; width: min(100%, 76rem); text-align: center; }
+.web {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: start;
+  margin-top: .5rem;
+}
+/* each cell draws one scallop of silk, so every row gets its own strand */
+.web li {
+  --sag: 14px;
+  position: relative;
+  padding-top: var(--sag);
+  min-width: 0;
+}
+.web li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 28' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23f8e3e2' vector-effect='non-scaling-stroke'%3E%3Cpath d='M0 1Q50 27 100 1' stroke-opacity='.55' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 1Q50 11 100 1' stroke-opacity='.25' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+.web figure {
+  position: relative;
+  margin: 0;
+  padding: var(--drop) .35rem 1.5rem;
+  transform-origin: 50% 0;
+  animation: settle 2.6s ease-out both;
+}
+.web figure::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: var(--drop);
+  background: rgb(248 227 226 / .6);
+}
+.web figure img {
+  width: min(100%, 112px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-inline: auto;
+  border-radius: 50%;
+  border: 3px solid var(--petal);
+}
+.web figcaption { margin-top: .6rem; font-weight: 700; line-height: 1.25; }
+.web figcaption span { display: block; font-weight: 400; font-size: .875rem; color: var(--lilac); }
+.web li:hover figure { animation: swing 1.8s ease-in-out; }
+
+@keyframes settle {
+  0% { rotate: 7deg; }
+  25% { rotate: -5deg; }
+  50% { rotate: 3deg; }
+  75% { rotate: -1.5deg; }
+  100% { rotate: 0deg; }
+}
+@keyframes swing {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: 9deg; }
+  45% { rotate: -6deg; }
+  70% { rotate: 3deg; }
+  87% { rotate: -1deg; }
+}
+
+/* ---------- Favs / Yes / No ---------- */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-block: 4rem 5rem;
+}
+.favs > p { font-size: 1.2rem; }
+.besties { display: flex; flex-wrap: wrap; gap: .6rem; }
+.besties li {
+  padding: .2rem 1rem;
+  border: 2px solid var(--teal);
+  border-radius: 999px;
+  font-weight: 600;
+}
+.limits { display: grid; gap: 1.25rem; }
+.yes, .no { padding: 1.4rem 1.6rem; border-radius: 1.5rem; }
+.yes { background: var(--teal); color: #06191a; font-weight: 600; }
+.yes h2 { color: #06191a; }
+.no { background: var(--petal); color: var(--cocoa); font-weight: 600; scroll-margin-top: 1.5rem; }
+.no h2 { color: #8c2f39; }
+.no:target { outline: 4px solid var(--sunbeam); outline-offset: 4px; }
+
+/* ---------- The forest floor ---------- */
+.soil {
+  position: relative;
+  padding: 3.5rem 0 2.5rem;
+  background-color: var(--cocoa);
+  background-image:
+    radial-gradient(circle at 20% 30%, #6a3d34 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 65%, #2d1614 0 5px, transparent 6px),
+    radial-gradient(circle at 45% 85%, #7d5245 0 2px, transparent 3px);
+  background-size: 97px 83px, 131px 109px, 61px 71px;
+}
+/* lumpy top edge of the soil */
+.soil::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='22'%3E%3Cpath fill='%23452522' d='M0 22V14Q20 2 45 11T95 9Q118 0 140 12T190 10Q215 3 240 14V22Z'/%3E%3C/svg%3E") repeat-x bottom;
+}
+.oath {
+  max-width: 22ch;
+  margin: 0 auto 3rem;
+  text-align: center;
+  font: 800 clamp(1.8rem, 5vw, 2.75rem)/1.25 var(--display);
+  text-wrap: balance;
+}
+.soil-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+.other li { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+nav a {
+  padding: .7rem 1.5rem;
+  border-radius: 999px;
+  background: var(--petal);
+  color: var(--cocoa);
+  font-weight: 700;
+  text-decoration: none;
+}
+nav a:hover { background: var(--sunbeam); color: var(--cocoa); }
+.credits {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed rgb(248 227 226 / .3);
+  font-size: .95rem;
+  text-align: center;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 62rem) {
+  .web { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 44rem) {
+  .intro { flex-direction: column; align-items: center; text-align: center; gap: 1rem; margin-top: -5rem; }
+  .icon { width: 180px; }
+  .welcome, .columns { grid-template-columns: 1fr; }
+  .dni { border-left: 0; border-top: 2px dashed var(--teal); padding: 1.5rem 0 0; }
+}
+@media (max-width: 30rem) {
+  .web { grid-template-columns: repeat(2, 1fr); }
+  .web li:nth-child(n) figure { padding-bottom: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .web figure, .web li:hover figure { animation: none; }
+}

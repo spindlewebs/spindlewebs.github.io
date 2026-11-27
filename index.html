@@ -1,29 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test Page</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: system-ui, sans-serif;
-      background: #111;
-      color: #eee;
-      text-align: center;
-    }
-    h1 { margin: 0 0 0.5rem; }
-    p { margin: 0; opacity: 0.7; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLOVER! | spindlewebs</title>
+  <meta name="description" content="'I spend all my time at the garbage dump now. It's my element.'">
+  <meta name="theme-color" content="#0e2b2c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Shantell+Sans:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <header class="canopy">
+    <img class="banner" src="assets/banner.jpg" width="700" height="200"
+         alt="Banner art: a green-eyed character in a sunlit teal forest">
+  </header>
+
   <main>
-    <h1>It works.</h1>
-    <p>GitHub Pages is serving this page.</p>
+    <section class="intro wrap" aria-labelledby="name">
+      <img class="icon" src="assets/icon.jpg" width="400" height="400"
+           alt="Icon art: a character with pale pink hair, brown and cream fur, and green eyes">
+      <div>
+        <h1 id="name">CLOVER!</h1>
+        <p class="tagline">(+ kin names) 20 y/o digital artist</p>
+        <a class="pronouns" href="https://en.pronouns.page/@spindlewebs">Genderfluid + Pan, Ask for Prns</a>
+      </div>
+    </section>
+
+    <section class="welcome wrap">
+      <p class="hi"><strong>HI!</strong> Welcome to my page ... enjoy your stay! I dunno how to work carrds good</p>
+      <p class="dni"><strong>DNI!</strong> If I have you blocked/you engage w/ anything in the <a href="#no">“NO!” section</a> really !</p>
+    </section>
+
+    <section class="kins" aria-labelledby="kins-title">
+      <h2 id="kins-title">KINS!</h2>
+      <ul class="web">
+        <li style="--drop: 34px"><figure><img src="assets/kins/angel-dust.jpg" width="120" height="120" alt=""><figcaption>Angel Dust <span>(HH)</span></figcaption></figure></li>
+        <li style="--drop: 92px"><figure><img src="assets/kins/queen-bee.jpg" width="128" height="120" alt=""><figcaption>Queen Bee <span>(HB)</span></figcaption></figure></li>
+        <li style="--drop: 52px"><figure><img src="assets/kins/octavia.jpg" width="118" height="120" alt=""><figcaption>Octavia <span>(HB)</span></figcaption></figure></li>
+        <li style="--drop: 112px"><figure><img src="assets/kins/alastor.jpg" width="128" height="120" alt=""><figcaption>Alastor <span>(HH)</span></figcaption></figure></li>
+        <li style="--drop: 66px"><figure><img src="assets/kins/lucifer.jpg" width="123" height="120" alt=""><figcaption>Lucifer <span>(HH)</span></figcaption></figure></li>
+        <li style="--drop: 104px"><figure><img src="assets/kins/tori.jpg" width="128" height="120" alt=""><figcaption>Tori <span>(AF)</span></figcaption></figure></li>
+        <li style="--drop: 40px"><figure><img src="assets/kins/wheatley.jpg" width="120" height="120" alt=""><figcaption>Wheatley <span>(P2-BS)</span></figcaption></figure></li>
+        <li style="--drop: 80px"><figure><img src="assets/kins/affogato.jpg" width="125" height="120" alt=""><figcaption>Affogato <span>(CRK)</span></figcaption></figure></li>
+      </ul>
+    </section>
+
+    <div class="columns wrap">
+      <section class="favs" aria-labelledby="favs-title">
+        <h2 id="favs-title">FAVS!</h2>
+        <p>Drawing, Writing, OC collecting extraordinaire (I heart worldbuilding too!)</p>
+        <h3>Besties!!</h3>
+        <ul class="besties">
+          <li>Ford</li><li>Ty</li><li>Klappa</li><li>Bloo</li><li>Gigi</li><li>Chem</li><li>Eri!</li>
+        </ul>
+      </section>
+
+      <div class="limits">
+        <section class="yes" aria-labelledby="yes-title">
+          <h2 id="yes-title">YES!</h2>
+          <p>UT/DR/UTAU's, HH/HB, Little Nightmares, Purgatory, FNAF:SB, Cruelty Squad, ect.</p>
+        </section>
+        <section class="no" id="no" aria-labelledby="no-title">
+          <h2 id="no-title">NO!</h2>
+          <p>YBF, Adult content of any of my interests, feral/underage/incest; Just don't be weird, generally?? I'll block any1 who bugs me tbf so</p>
+        </section>
+      </div>
+    </div>
   </main>
+
+  <footer class="soil">
+    <div class="wrap">
+      <p class="oath">As Princess Sandy Loam is my witness, Mulch Gang for Life</p>
+
+      <div class="soil-grid">
+        <section aria-labelledby="other-title">
+          <h2 id="other-title">OTHER!</h2>
+          <ul class="other">
+            <li>Creator/Owner of ClassyTale</li>
+            <li>Single-Celled organism <img src="assets/emoji.png" width="44" height="44" alt="teary smiling emoji"></li>
+          </ul>
+        </section>
+
+        <nav aria-label="Find me elsewhere">
+          <a href="https://toyhou.se/SpindleWebs">Toyhou.se</a>
+          <a href="https://pin.it/3XemtY7">Pinterest</a>
+        </nav>
+      </div>
+
+      <p class="credits">Icon by <a href="https://toyhou.se/subomininty">subomininty</a>. Banner by <a href="https://toyhou.se/Alazel">Alazel</a>.</p>
+    </div>
+  </footer>
+
 </body>
 </html>
